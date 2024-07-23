@@ -13,6 +13,7 @@ y' = d*x + e*y + f
 Image.transform(size, type, (a,b,c,d,e,f))
 """
 
+
 def expand_mnist(data, scale_factor):
     """
     Options: Scale - (0.8, 1.1), Rotate - (-13, 13), Translate - (-4, 4), Sharpness - (1, 10)

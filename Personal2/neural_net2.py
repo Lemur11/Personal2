@@ -12,6 +12,7 @@ tr_labelarray = idx2numpy.convert_from_file(label_file_train)
 t_imagearray = idx2numpy.convert_from_file(imagefile_test)
 t_labelarray = idx2numpy.convert_from_file(label_file_test)
 
+
 def display_images(data, label=False):
     """Display a few digits from MNIST testing dataset"""
     plt.figure(figsize=(10, 2))
@@ -35,7 +36,6 @@ def one_hot_encode(label):
 #                  zip(tr_imagearray, tr_labelarray)]
 test_data = [(data.reshape((784, 1)) / 255, one_hot_encode(label)) for data, label in
              zip(t_imagearray, t_labelarray)]
-
 
 
 class NeuralNet:
@@ -156,6 +156,8 @@ def train():
 
 
 def use(data):
+    """Takes image data reshaped to (784, 1) but NOT NORMALIZED
+    and returns the activation of the last layer (of which the largest is the network's choice of digit)"""
     net = NeuralNet((784, 100, 100, 10), Sigmoid, CrossEntropy)
     biases, weights = [], []
     for x in range(len(net.sizes) - 1):
@@ -163,6 +165,6 @@ def use(data):
         weights.append(np.load(f'nn2_params/weights_{x}.npy'))
     net.weights = weights
     net.biases = biases
-    output = net.feedforward(data/255)
+    output = net.feedforward(data / 255)
     print("\n".join([str(x) for x in output.reshape(1, 10).tolist()[0]]))
     display_images(data.reshape(28, 28), np.argmax(output))
